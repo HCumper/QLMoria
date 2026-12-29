@@ -23,6 +23,7 @@
 #include "config.h"
 
 #ifdef UMORIA_QL
+#include "ql_dungeon.h"
 #include "ql_screen.h"
 #include <stdlib.h>
 #include <string.h>
@@ -259,7 +260,7 @@ void init_curses(void)
 {
   if (ql_screen_open() != 0)
     {
-      fputs("UMoria needs a 512-column QL screen in MODE 4.\n", stderr);
+      fputs("UMoria needs a QL console with at least 80 columns and 24 rows.\n", stderr);
       exit(1);
     }
   savescr = ql_screen_buffer();
@@ -1175,6 +1176,14 @@ int col;
 {
   vtype tmp_str;
 
+#ifdef UMORIA_QL
+  if (QL_SCREEN_EXPANDED)
+    {
+      if (ql_dungeon_position(&row, &col))
+        (void)mvaddch(row, col, ch);
+      return;
+    }
+#endif
   row -= panel_row_prt;/* Real co-ords convert to screen positions */
   col -= panel_col_prt;
   if (mvaddch (row, col, ch) == ERR)
@@ -1208,6 +1217,14 @@ int col;
 {
   vtype tmp_str;
 
+#ifdef UMORIA_QL
+  if (QL_SCREEN_EXPANDED)
+    {
+      if (ql_dungeon_position(&row, &col))
+        (void)move(row, col);
+      return;
+    }
+#endif
   row -= panel_row_prt;/* Real co-ords convert to screen positions */
   col -= panel_col_prt;
   if (move (row, col) == ERR)

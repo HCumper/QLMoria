@@ -1,17 +1,20 @@
 #ifndef UMORIA_QL_SCREEN_H
 #define UMORIA_QL_SCREEN_H
 
-#define LINES 24
-#define COLS 80
+#define QL_BASE_ROWS 24
+#define QL_BASE_COLS 80
 #define ERR (-1)
 
 typedef struct {
-  unsigned char cells[LINES][COLS];
+  unsigned char *cells;
   int row, col;
 } WINDOW;
 
 extern WINDOW *stdscr;
 extern WINDOW *curscr;
+extern int ql_screen_rows, ql_screen_cols;
+
+#define QL_SCREEN_EXPANDED (ql_screen_rows > QL_BASE_ROWS || ql_screen_cols > QL_BASE_COLS)
 
 int ql_screen_open(void);
 void ql_screen_close(void);

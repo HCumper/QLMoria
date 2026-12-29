@@ -23,6 +23,10 @@
 #include "types.h"
 #include "externs.h"
 
+#ifdef UMORIA_QL
+#include "ql_dungeon.h"
+#include "ql_screen.h"
+#endif
 #include	<stdlib.h>
 
 #ifdef Pyramid
@@ -623,6 +627,13 @@ void prt_map()
   register int i, j, k;
   register unsigned char tmp_char;
 
+#ifdef UMORIA_QL
+  if (QL_SCREEN_EXPANDED)
+    {
+      ql_draw_dungeon(1);
+      return;
+    }
+#endif
   k = 0;
   for (i = panel_row_min; i <= panel_row_max; i++)  /* Top to bottom */
     {

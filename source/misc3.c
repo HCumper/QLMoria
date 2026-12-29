@@ -25,6 +25,12 @@
 #include "types.h"
 #include "externs.h"
 
+#ifdef UMORIA_QL
+#include "ql_screen.h"
+#define STATUS_ROW (ql_screen_rows - 1)
+#else
+#define STATUS_ROW 23
+#endif
 #include <ctype.h>
 
 #ifndef USG
@@ -506,7 +512,7 @@ void prt_depth()
     (void) strcpy(depths, "Town level");
   else
     (void) sprintf(depths, "%d feet", depth);
-  prt(depths, 23, 65);
+  prt(depths, STATUS_ROW, 65);
 }
 
 
@@ -514,11 +520,11 @@ void prt_depth()
 void prt_hunger()
 {
   if (PY_WEAK & py.flags.status)
-    put_buffer("Weak  ", 23, 0);
+    put_buffer("Weak  ", STATUS_ROW, 0);
   else if (PY_HUNGRY & py.flags.status)
-    put_buffer("Hungry", 23, 0);
+    put_buffer("Hungry", STATUS_ROW, 0);
   else
-    put_buffer(&blank_string[BLANK_LENGTH-6], 23, 0);
+    put_buffer(&blank_string[BLANK_LENGTH-6], STATUS_ROW, 0);
 }
 
 
@@ -526,9 +532,9 @@ void prt_hunger()
 void prt_blind()
 {
   if (PY_BLIND & py.flags.status)
-    put_buffer("Blind", 23, 7);
+    put_buffer("Blind", STATUS_ROW, 7);
   else
-    put_buffer(&blank_string[BLANK_LENGTH-5], 23, 7);
+    put_buffer(&blank_string[BLANK_LENGTH-5], STATUS_ROW, 7);
 }
 
 
@@ -536,9 +542,9 @@ void prt_blind()
 void prt_confused()
 {
   if (PY_CONFUSED & py.flags.status)
-    put_buffer("Confused", 23, 13);
+    put_buffer("Confused", STATUS_ROW, 13);
   else
-    put_buffer(&blank_string[BLANK_LENGTH-8], 23, 13);
+    put_buffer(&blank_string[BLANK_LENGTH-8], STATUS_ROW, 13);
 }
 
 
@@ -546,9 +552,9 @@ void prt_confused()
 void prt_afraid()
 {
   if (PY_FEAR & py.flags.status)
-    put_buffer("Afraid", 23, 22);
+    put_buffer("Afraid", STATUS_ROW, 22);
   else
-    put_buffer(&blank_string[BLANK_LENGTH-6], 23, 22);
+    put_buffer(&blank_string[BLANK_LENGTH-6], STATUS_ROW, 22);
 }
 
 
@@ -556,9 +562,9 @@ void prt_afraid()
 void prt_poisoned()
 {
   if (PY_POISONED & py.flags.status)
-    put_buffer("Poisoned", 23, 29);
+    put_buffer("Poisoned", STATUS_ROW, 29);
   else
-    put_buffer(&blank_string[BLANK_LENGTH-8], 23, 29);
+    put_buffer(&blank_string[BLANK_LENGTH-8], STATUS_ROW, 29);
 }
 
 
@@ -576,7 +582,7 @@ void prt_state()
   py.flags.status &= ~PY_REPEAT;
 #endif
   if (py.flags.paralysis > 1)
-    put_buffer ("Paralysed", 23, 38);
+    put_buffer ("Paralysed", STATUS_ROW, 38);
   else if (PY_REST & py.flags.status)
     {
       if (py.flags.rest < 0)
@@ -585,7 +591,7 @@ void prt_state()
 	(void) sprintf (tmp, "Rest %-5d", py.flags.rest);
       else
 	(void) strcpy (tmp, "Rest");
-      put_buffer (tmp, 23, 38);
+      put_buffer (tmp, STATUS_ROW, 38);
     }
   else if (command_count > 0)
     {
@@ -598,14 +604,14 @@ void prt_state()
 #else
       py.flags.status |= PY_REPEAT;
 #endif
-      put_buffer (tmp, 23, 38);
+      put_buffer (tmp, STATUS_ROW, 38);
       if (PY_SEARCH & py.flags.status)
-	put_buffer ("Search", 23, 38);
+	put_buffer ("Search", STATUS_ROW, 38);
     }
   else if (PY_SEARCH & py.flags.status)
-    put_buffer("Searching", 23, 38);
+    put_buffer("Searching", STATUS_ROW, 38);
   else		/* "repeat 999" is 10 characters */
-    put_buffer(&blank_string[BLANK_LENGTH-10], 23, 38);
+    put_buffer(&blank_string[BLANK_LENGTH-10], STATUS_ROW, 38);
 }
 
 
@@ -618,15 +624,15 @@ void prt_speed ()
   if (PY_SEARCH & py.flags.status)   /* Search mode. */
     i--;
   if (i > 1)
-    put_buffer ("Very Slow", 23, 49);
+    put_buffer ("Very Slow", STATUS_ROW, 49);
   else if (i == 1)
-    put_buffer ("Slow     ", 23, 49);
+    put_buffer ("Slow     ", STATUS_ROW, 49);
   else if (i == 0)
-    put_buffer (&blank_string[BLANK_LENGTH-9], 23, 49);
+    put_buffer (&blank_string[BLANK_LENGTH-9], STATUS_ROW, 49);
   else if (i == -1)
-    put_buffer ("Fast     ", 23, 49);
+    put_buffer ("Fast     ", STATUS_ROW, 49);
   else
-    put_buffer ("Very Fast", 23, 49);
+    put_buffer ("Very Fast", STATUS_ROW, 49);
 }
 
 
@@ -642,9 +648,9 @@ void prt_study()
   py.flags.status &= ~PY_STUDY;
 #endif
   if (py.flags.new_spells == 0)
-    put_buffer (&blank_string[BLANK_LENGTH-5], 23, 59);
+    put_buffer (&blank_string[BLANK_LENGTH-5], STATUS_ROW, 59);
   else
-    put_buffer ("Study", 23, 59);
+    put_buffer ("Study", STATUS_ROW, 59);
 }
 
 

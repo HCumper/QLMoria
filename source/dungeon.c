@@ -30,6 +30,10 @@
 #include "types.h"
 #include "externs.h"
 
+#ifdef UMORIA_QL
+#include "ql_dungeon.h"
+#include "ql_screen.h"
+#endif
 #ifdef USG
 #ifndef ATARIST_MWC
 #include <string.h>
@@ -902,6 +906,10 @@ void dungeon()
 		inven_command (doing_inven);
 	      else
 		{
+#ifdef UMORIA_QL
+		  if (QL_SCREEN_EXPANDED && command_count == 0)
+		    ql_draw_dungeon(0);
+#endif
 		  /* move the cursor to the players character */
 		  move_cursor_relative (char_row, char_col);
 		  if (command_count > 0)
